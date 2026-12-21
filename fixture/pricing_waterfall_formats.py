@@ -1,6 +1,6 @@
 """Accepted event formats for pricing_waterfall ingestion."""
 
-SUPPORTED = ('json', 'csv', 'ndjson')
+SUPPORTED = ('json', 'csv', 'parquet', 'ndjson')
 
 
 def accepts(fmt: str) -> bool:
