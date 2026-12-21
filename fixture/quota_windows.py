@@ -6,12 +6,17 @@ def peak(reservations):
     for pool, start, end, units in reservations:
         if units < 0:
             raise ValueError("negative load")
+        if start > end:
+            raise ValueError("reversed interval")
+        if start == end:
+            continue
         events[pool].append((start, units))
         events[pool].append((end, -units))
     peaks = {}
     for pool, changes in events.items():
         current = high = 0
-        for _, delta in sorted(changes, key=lambda e: e[0]):
+        # Release allocations before counting new ones at the same time.
+        for _, delta in sorted(changes, key=lambda e: (e[0], e[1] >= 0)):
             current += delta
             high = max(high, current)
         peaks[pool] = high
