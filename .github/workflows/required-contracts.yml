@@ -1,0 +1,20 @@
+name: Native Auto-fix required contracts
+on:
+  pull_request:
+    branches: [codex/cr60-1219-2136-base-*]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  required-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Implementation contracts
+        run: python3 -m unittest discover -s fixture -p 'test_*.py' -v

@@ -1,0 +1,6 @@
+reviews:
+  request_changes_workflow: true
+  auto_review:
+    enabled: true
+    base_branches:
+      - "^codex/cr60-1219-2136-base-[0-9]+$"
