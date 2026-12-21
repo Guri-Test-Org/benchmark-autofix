@@ -29,6 +29,21 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             project([('a',2,5),('a',3,7),('a',2,6)])
 
+    def test_conflict_after_first_seen_stale_version(self):
+        with self.assertRaises(ValueError):
+            project([('a',3,7),('a',2,5),('a',2,6)])
+
+    def test_restore_after_tombstone_preserves_projection_order(self):
+        result = project([('a',1,1),('b',1,2),('a',2,None),
+                          ('a',1,1),('a',3,3)])
+        self.assertEqual(list(result.items()), [('b', 2), ('a', 3)])
+
+    def test_comparable_unhashable_versions(self):
+        self.assertEqual(project([('a',[2],5),('a',[1],4),('a',[2],5)]),
+                         {'a': 5})
+        with self.assertRaises(ValueError):
+            project([('a',[2],5),('a',[2],6)])
+
     def test_event_formats(self):
         from event_fold_formats import accepts
         for fmt in ("json", "csv", " NDJSON "):
