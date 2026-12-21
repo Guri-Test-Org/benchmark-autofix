@@ -32,3 +32,9 @@ class Contract(unittest.TestCase):
             fares([('b',1,9),('b',1442,8)],5),
             {'b': 10},
         )
+
+    def test_zero_fare_does_not_open_transfer_window(self):
+        self.assertEqual(
+            fares([('a', 0, 0), ('b', 0, 0), ('a', 1, 3)], 7),
+            {'a': 3, 'b': 0},
+        )
