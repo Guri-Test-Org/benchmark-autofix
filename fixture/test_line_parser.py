@@ -36,3 +36,7 @@ class Contract(unittest.TestCase):
         for fmt in ("json", "csv", " NDJSON "):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
+
+    def test_parquet_format(self):
+        from line_parser_formats import accepts
+        self.assertTrue(accepts(" PARQUET "))
