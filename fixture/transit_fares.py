@@ -10,5 +10,7 @@ def fares(rows, cap):
         if last_charge is None or minute - last_charge >= 60:
             capped = min(cap, spent + fare)
             paid[rider] += capped - spent
-            daily[key] = (minute, capped)
+            if capped > spent:
+                last_charge = minute
+            daily[key] = (last_charge, capped)
     return dict(paid)
