@@ -1,6 +1,8 @@
 def active(events, now):
     leases = {}
     for at, action, key, worker, ttl in events:
+        if at > now:
+            break
         if action == 'claim':
             if key not in leases or leases[key][1] <= at:
                 leases[key] = worker, at + ttl

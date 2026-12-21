@@ -15,6 +15,15 @@ class Contract(unittest.TestCase):
             {},
         )
 
+    def test_snapshot_ignores_future_events(self):
+        events = [
+            (1, 'claim', 'x', 'a', 5),
+            (3, 'renew', 'x', 'a', 6),
+            (7, 'release', 'x', 'a', 0),
+            (8, 'claim', 'y', 'b', 5),
+        ]
+        self.assertEqual(active(events, 3), {'x': ('a', 9)})
+
     def test_regression(self):
         self.assertEqual(
             active([(1,'claim','x','a',5),(6,'claim','x','b',5),(7,'release','x','a',0)],8),
