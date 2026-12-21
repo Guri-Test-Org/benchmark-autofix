@@ -4,7 +4,9 @@ def pack(rows, budget, cap):
     result, batch = [], []
     used = 0
     for key, size in rows:
-        if batch and (used + size >= budget or len(batch) >= cap):
+        if size < 0 or size > budget:
+            raise ValueError("invalid row size")
+        if batch and (used + size > budget or len(batch) >= cap):
             result.append(batch)
             batch, used = [], 0
         batch.append(key)
